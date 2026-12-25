@@ -177,6 +177,8 @@ export const FREEFORM_SENTINEL = "\u270f\ufe0f Type custom response...";
 export const COMMENT_TOGGLE_LABEL = "Add extra context after selection";
 export const DEFAULT_OVERLAY_TOGGLE_KEY = "alt+o";
 export const DEFAULT_COMMENT_TOGGLE_KEY = "ctrl+g";
+export const BATCH_NEXT_PAGE_KEY = Key.tab;
+export const BATCH_PREVIOUS_PAGE_KEY = Key.shift("tab");
 export const CONTEXT_TOGGLE_KEYS = [Key.ctrl("e"), Key.ctrl("x"), Key.ctrl("y")];
 export const INLINE_CONTEXT_MAX_ROWS = 3;
 

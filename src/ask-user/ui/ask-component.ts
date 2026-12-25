@@ -596,7 +596,9 @@ export class AskComponent extends Container {
 
    private updateHelpText(): void {
       const theme = this.theme;
-      const pageHint = this.pageLabel ? literalHint(theme, "ctrl+p/n", "prev/next page") : null;
+      const pageHint = this.pageLabel
+         ? `${literalHint(theme, "tab", "next page")} • ${literalHint(theme, "shift+tab", "previous page")}`
+         : null;
       const overlayHint = this.displayMode === "overlay" && !this.shortcuts.overlayToggle.disabled
          ? literalHint(theme, this.shortcuts.overlayToggle.spec, "hide")
          : null;

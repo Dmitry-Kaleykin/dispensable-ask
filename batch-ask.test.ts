@@ -7,8 +7,8 @@ import { resolveShortcut } from "./src/ask-user/ui/shared";
 import { askBatchViaDialogs } from "./src/ask-user/dialogs";
 
 const theme = { fg: (_color: string, text: string) => text, bold: (text: string) => text } as Theme;
-const next = "\x0e";
-const prev = "\x10";
+const next = "\t";
+const prev = "\x1b[Z";
 const down = "\x1b[B";
 const enter = "\r";
 const esc = "\x1b";
@@ -32,6 +32,30 @@ function createUI(input: unknown, mode: "overlay" | "inline" = "overlay", rows =
 }
 
 describe("batch question window", () => {
+   it.each([
+      ["Tab / Shift+Tab", "\t", "\x1b[Z"],
+      ["extended Tab / Shift+Tab", "\x1b[9;1u", "\x1b[9;2u"],
+      ["Control+N / Control+P aliases", "\x0e", "\x10"],
+   ])("navigates with %s without moving the option highlight or submitting", (_label, forward, backward) => {
+      const { ui, done, text, activity } = createUI([{ question: "First?", options: yesNo }, { question: "Second?", options: yesNo }]);
+      ui.handleInput(forward);
+      expect(text()).toContain("Question 2/2");
+      ui.handleInput(backward);
+      expect(text()).toContain("Question 1/2");
+      expect(text(250)).toContain("tab next page");
+      expect(text(250)).toContain("shift+tab previous page");
+      ui.handleInput(enter);
+      ui.handleInput(enter);
+      expect(text()).toContain("Review answers (2/2 answered)");
+      expect(done).not.toHaveBeenCalled();
+      ui.handleInput(backward);
+      expect(text()).toContain("Question 2/2");
+      ui.handleInput(forward);
+      ui.handleInput(enter);
+      expect(done.mock.calls[0][0].answers.map((answer: any) => answer.response.selections)).toEqual([["Yes"], ["Yes"]]);
+      expect(activity).toHaveBeenCalledTimes(7);
+   });
+
    it("reviews and edits answers, returning one ordered batch only after final submission", () => {
       const { ui, done, text } = createUI([{ question: "First?", options: yesNo }, { question: "Second?", options: yesNo }]);
       expect(text()).toContain("Question 1/2");

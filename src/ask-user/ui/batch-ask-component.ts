@@ -5,7 +5,7 @@ import {
    type AskSingleSelectLayout, createBatchResult, formatResponseSummary,
 } from "../model";
 import { AskComponent } from "./ask-component";
-import type { ResolvedAskShortcuts } from "./shared";
+import { BATCH_NEXT_PAGE_KEY, BATCH_PREVIOUS_PAGE_KEY, type ResolvedAskShortcuts } from "./shared";
 
 /** Owns navigation and submission; individual pages retain their editors and lists. */
 export class BatchAskComponent implements Component {
@@ -136,7 +136,8 @@ export class BatchAskComponent implements Component {
 
    handleInput(data: string): void {
       if (this.completed) return;
-      if (matchesKey(data, Key.ctrl("n"))) {
+      // Handle page keys before forwarding to lists/editors, which also use Tab.
+      if (matchesKey(data, BATCH_NEXT_PAGE_KEY) || matchesKey(data, Key.ctrl("n"))) {
          this.onActivity();
          if (!this.review) {
             if (this.pageIndex === this.pages.length - 1) this.showReview();
@@ -144,7 +145,7 @@ export class BatchAskComponent implements Component {
          }
          return;
       }
-      if (matchesKey(data, Key.ctrl("p"))) {
+      if (matchesKey(data, BATCH_PREVIOUS_PAGE_KEY) || matchesKey(data, Key.ctrl("p"))) {
          this.onActivity();
          if (this.review) this.showPage(this.pages.length - 1, true);
          else if (this.pageIndex > 0) this.showPage(this.pageIndex - 1);

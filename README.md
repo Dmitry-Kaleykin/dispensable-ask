@@ -40,7 +40,7 @@ to the model is named `ask_user`.
 ## Question batches
 
 Questions appear as pages in the same window, with a `Question 1/3` indicator.
-Press `Ctrl+N` for the next page or `Ctrl+P` for the previous page. These keys
+Press `Tab` for the next page or `Shift+Tab` for the previous page. These keys
 work in option lists, freeform editors, and comment editors. Moving between
 pages preserves selections, drafts, filters, and scroll positions. A highlighted
 default option alone does not count as an answer; press Enter to choose it.
@@ -48,15 +48,20 @@ default option alone does not count as an answer; press Enter to choose it.
 Enter saves an answer and advances to the next question. After the last question,
 the window shows a review page. Choose any question to edit its answer, or choose
 **Submit all answers** to send the entire batch to the agent. Returning from an
-edit opened through review takes you back to review. `Ctrl+P` on review opens the
+edit opened through review takes you back to review. `Shift+Tab` on review opens the
 last question. Every question needs an answer before submission; the review page
 offers to open the first unanswered question when answers are missing.
 
 Freeform text, checked options, and comments are also saved when switching pages
-with `Ctrl+N/P`. Empty freeform text cannot be submitted. Even a batch containing
+with `Tab` / `Shift+Tab`. Empty freeform text cannot be submitted. Even a batch containing
 one question has a review step. Escape keeps its existing local behavior: it
 clears an option filter or backs out of an editor; otherwise it cancels the batch.
 Escape in a question with only a freeform editor cancels the batch directly.
+
+While the batch window is focused, Tab navigates pages instead of options or
+editor indentation. Use Up/Down to navigate options. `Control+N` and `Control+P`
+remain aliases for next/previous page; on macOS, Ctrl means the **Control** key
+(`⌃`), not Option or Command.
 
 The inactivity timer covers the whole batch, including review. Typing, selection,
 and page navigation restart it. Cancellation, interruption, or timeout discards
